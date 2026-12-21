@@ -59,6 +59,7 @@
 		font-weight: 600;
 		cursor: pointer;
 	}
+	button[type="reset"] { margin-top: 10px; background: transparent; color: var(--accent); }
 	button:disabled { opacity: .6; cursor: default; }
 	:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 	#error { margin: 16px 0 0; color: var(--error); }
@@ -81,6 +82,7 @@
 		<label for="people">人数 / Số người</label>
 		<input id="people" name="people" inputmode="numeric" autocomplete="off" placeholder="3">
 		<button id="submit" type="submit">分摊 / Chia tiền</button>
+		<button id="clear" type="reset">清空 / Xóa tất cả</button>
 	</form>
 	<p id="error" role="alert"></p>
 	<section id="result" aria-live="polite" hidden>
@@ -91,6 +93,7 @@
 </main>
 <script>
 	const $ = (id) => document.getElementById(id);
+	let pending = null;
 
 	function clearOutput() {
 		$("error").textContent = "";
@@ -119,21 +122,38 @@
 		event.preventDefault();
 		clearOutput();
 		$("submit").disabled = true;
+		const request = new AbortController();
+		pending = request;
 		try {
 			// The server owns validation, so the raw input is sent as typed.
 			const response = await fetch("/api/split", {
 				method: "POST",
 				headers: { "Content-Type": "application/json" },
 				body: JSON.stringify({ amount: $("amount").value, people: $("people").value }),
+				signal: request.signal,
 			});
 			const data = await response.json();
 			if (response.ok) showResult(data);
 			else $("error").textContent = data.error.message;
 		} catch {
+			if (request.signal.aborted) return;
 			$("error").textContent = "无法连接服务器，请重试 / Không kết nối được máy chủ, vui lòng thử lại";
 		} finally {
-			$("submit").disabled = false;
+			if (pending === request) {
+				pending = null;
+				$("submit").disabled = false;
+			}
 		}
+	});
+
+	// The browser empties the inputs on reset. Cancel any request still running,
+	// so a late answer cannot reappear after clearing.
+	$("split-form").addEventListener("reset", () => {
+		pending?.abort();
+		pending = null;
+		$("submit").disabled = false;
+		clearOutput();
+		$("amount").focus();
 	});
 </script>
 </body>
