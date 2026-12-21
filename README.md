@@ -4,6 +4,12 @@
 
 Nhập tổng tiền và số người để xem mỗi người phải trả bao nhiêu. Tiền được tính bằng xu nguyên, phần dư cộng 1 xu cho từng người từ người đầu tiên, nên tổng luôn khớp.
 
+**在线地址 / Link công khai:** https://meal-split.meal-split.workers.dev
+
+| 更新前 / Trước (v1) | 更新后 / Sau (v2) |
+| --- | --- |
+| ![v1](docs/v1-100-chia-3.png) | ![v2](docs/v2-100-chia-3.png) |
+
 ## 环境版本 / Phiên bản môi trường
 
 | 工具 / Công cụ | 版本 / Phiên bản |
@@ -72,3 +78,4 @@ curl -X POST http://localhost:8787/api/split \
 2. **真实浏览器 / Trình duyệt thật**: 100 ÷ 3 得到 33.34、33.33、33.33；人数为 0 时返回 400 并显示提示。/ 100 ÷ 3 ra 33.34, 33.33, 33.33; số người bằng 0 trả 400 và hiện thông báo.
 3. **清空按钮 / Nút xóa**: 清空输入、结果和错误；请求进行中清空，旧结果不会再出现。/ Xóa ô nhập, kết quả và lỗi; xóa khi yêu cầu đang chạy thì kết quả cũ không hiện lại.
 4. **发现并修正的问题 / Lỗi đã phát hiện và sửa**: Claude 最初写的一个首页测试失败，因为 `SELF.fetch` 直接调用 Worker，不经过静态文件；该测试已删除，首页改在浏览器中验证。/ Một test trang chủ Claude viết ban đầu bị hỏng vì `SELF.fetch` gọi thẳng Worker, không qua file tĩnh; test đó đã bỏ và trang chủ được kiểm tra bằng trình duyệt.
+5. **线上复测 / Test lại trên link công khai**: 刚部署 v2 后约一分钟内，部分请求仍返回 v1 页面；等更新完成后重测，全部通过。/ Khoảng một phút đầu sau khi triển khai v2, một số lượt tải vẫn nhận trang v1; chờ cập nhật xong rồi test lại thì đạt hết.
