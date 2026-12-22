@@ -47,7 +47,7 @@ npx wrangler deploy
 
 **验证 / Kiểm chứng**
 
-`npx vitest run` 运行 63 项测试，其中 `test/ledger.spec.js` 逐条对应验收标准①–④。另用真实 Chrome 以管理员、成员 A/B/C 和外人 D 五个身份走完整流程。/ `npx vitest run` chạy 63 test, trong đó `test/ledger.spec.js` bám theo từng tiêu chí nghiệm thu ①–④. Ngoài ra đã chạy trọn quy trình trên Chrome thật với 5 vai: quản trị viên, thành viên A/B/C và người ngoài D.
+`npx vitest run` 运行 64 项测试，其中 `test/ledger.spec.js` 逐条对应验收标准①–④。另用真实 Chrome 以管理员、成员 A/B/C 和外人 D 五个身份走完整流程。/ `npx vitest run` chạy 64 test, trong đó `test/ledger.spec.js` bám theo từng tiêu chí nghiệm thu ①–④. Ngoài ra đã chạy trọn quy trình trên Chrome thật với 5 vai: quản trị viên, thành viên A/B/C và người ngoài D.
 
 由 Claude Code 编写。/ Viết bằng Claude Code.
 

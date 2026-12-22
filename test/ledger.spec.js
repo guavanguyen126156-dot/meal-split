@@ -180,6 +180,15 @@ describe("acceptance walk-through", () => {
 		expect(history[2].data.purpose).toBe("Taxi, receipt attached");
 	});
 
+	it("filters by status on the page and in the CSV", async () => {
+		const query = `?activity=${id}&status=rejected`;
+		const page = (await B.get(`expenses${query}`)).data;
+		expect(page.expenses.map((e) => e.status)).toEqual(["rejected"]);
+		expect(page.approvedTotal).toBe("0.00");
+		expect((await B.get(`expenses.csv${query}`)).data.trim().split("\r\n")).toHaveLength(2);
+		expect((await B.get("expenses?status=nope")).data.error.code).toBe("INVALID_STATUS");
+	});
+
 	it("4: data and permissions are the same after signing out and in again", async () => {
 		const before = await detail(B);
 		const oldCookie = B.cookie();

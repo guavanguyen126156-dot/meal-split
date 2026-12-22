@@ -742,6 +742,10 @@ export class Ledger extends DurableObject {
 			if (!Object.hasOwn(CATEGORIES, query.get("category"))) throw new ApiError("INVALID_CATEGORY");
 			add("e.category = ?", query.get("category"));
 		}
+		if (query.get("status")) {
+			if (!Object.hasOwn(STATUSES, query.get("status"))) throw new ApiError("INVALID_STATUS");
+			add("e.status = ?", query.get("status"));
+		}
 		return this.queryExpenses(where, args);
 	}
 

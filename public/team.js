@@ -730,7 +730,7 @@ function resetDialog(u) {
 
 // ---- Reports ----
 
-let filters = { activity: "", category: "", from: "", to: "" };
+let filters = { activity: "", category: "", status: "", from: "", to: "" };
 
 async function reportsView() {
 	const { activities } = await api("GET", "activities");
@@ -739,6 +739,7 @@ async function reportsView() {
 	const bar = h("form", { class: "filters card", onsubmit: (e) => e.preventDefault() },
 		select(t("活动", "Hoạt động"), "activity", [["", all], ...activities.map((a) => [String(a.id), a.name])], filters.activity),
 		select(t("类别", "Loại"), "category", [["", all], ...categories()], filters.category),
+		select(t("状态", "Trạng thái"), "status", [["", all], ...Object.entries(statuses())], filters.status),
 		field(t("开始日期", "Từ ngày"), { type: "date", name: "from", value: filters.from }),
 		field(t("结束日期", "Đến ngày"), { type: "date", name: "to", value: filters.to }),
 	);
@@ -803,7 +804,7 @@ function header(route) {
 							busy(e.currentTarget, async () => {
 								await api("POST", "logout", {});
 								me = null;
-								filters = { activity: "", category: "", from: "", to: "" };
+								filters = { activity: "", category: "", status: "", from: "", to: "" };
 								location.hash = "";
 								await render();
 							}),
