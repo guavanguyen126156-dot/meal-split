@@ -71,7 +71,7 @@ describe("routing", () => {
 		expect(res.headers.get("Allow")).toBe("POST");
 	});
 
-	it("answers 404 to an unknown path", async () => {
-		expect((await SELF.fetch("http://example.com/api/nope")).status).toBe(404);
+	it("answers 404 outside the API", async () => {
+		expect((await SELF.fetch("http://example.com/nope")).status).toBe(404);
 	});
 });

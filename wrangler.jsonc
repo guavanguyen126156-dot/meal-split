@@ -11,7 +11,11 @@
 		"enabled": true
 	},
 	"upload_source_maps": true,
-	"assets": { "directory": "./public" }
+	"assets": { "directory": "./public" },
+	"durable_objects": {
+		"bindings": [{ "name": "LEDGER", "class_name": "Ledger" }]
+	},
+	"migrations": [{ "tag": "v1", "new_sqlite_classes": ["Ledger"] }]
 	/**
 	 * Smart Placement
 	 * https://developers.cloudflare.com/workers/configuration/smart-placement/#smart-placement

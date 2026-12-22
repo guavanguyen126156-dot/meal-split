@@ -71,6 +71,8 @@
 	li + li { border-top: 1px solid var(--line); }
 	li span { color: var(--muted); }
 	.total { margin: 0; border-top: 2px solid var(--text); font-weight: 700; }
+	.more { margin: 24px 0 0; }
+	.more a { color: var(--accent); }
 </style>
 </head>
 <body>
@@ -90,6 +92,7 @@
 		<ol id="shares"></ol>
 		<p class="total"><span>合计 / Tổng cộng</span><span id="total"></span></p>
 	</section>
+	<p class="more"><a href="/team">团队报销与分摊 / Hoàn ứng và chia chi phí nhóm →</a></p>
 </main>
 <script>
 	const $ = (id) => document.getElementById(id);
